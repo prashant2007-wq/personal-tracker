@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grinder OS — Sem 4 Daily 24h Timetable</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- LEFT SIDEBAR: Month Calendar + Day Cut-off -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">G4</div>
+        <div>
+          <h1>Grinder OS</h1>
+          <p class="subtitle">Jan 4 – Apr 15, 2027</p>
+        </div>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-box">
+          <span class="stat-label">Day</span>
+          <span class="stat-value" id="stat-day-num">1 / 102</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Cut Off</span>
+          <span class="stat-value" id="stat-completed">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Tasks</span>
+          <span class="stat-value" id="stat-tasks">0%</span>
+        </div>
+      </div>
+
+      <div class="calendar-card">
+        <div class="calendar-header">
+          <button class="icon-btn" id="prev-month" aria-label="Previous month">&larr;</button>
+          <span class="calendar-title" id="calendar-month-label">January 2027</span>
+          <button class="icon-btn" id="next-month" aria-label="Next month">&rarr;</button>
+        </div>
+
+        <div class="month-pills">
+          <button class="pill active" data-month="0">Jan</button>
+          <button class="pill" data-month="1">Feb</button>
+          <button class="pill" data-month="2">Mar</button>
+          <button class="pill" data-month="3">Apr</button>
+        </div>
+
+        <div class="calendar-weekdays">
+          <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+        </div>
+        <div class="calendar-grid" id="calendar-grid"></div>
+
+        <div class="calendar-legend">
+          <span><i class="dot dot-passed"></i>Passed / Cut</span>
+          <span><i class="dot dot-event"></i>Event / Exam</span>
+          <span><i class="dot dot-holiday"></i>Holiday</span>
+        </div>
+      </div>
+
+      <div class="sidebar-controls">
+        <button class="btn-secondary" id="toggle-cut-day">Cut Off Selected Day</button>
+        <div class="sim-row">
+          <label for="sim-today-input">Simulate "Today":</label>
+          <input type="date" id="sim-today-input" min="2027-01-04" max="2027-04-16" />
+          <button class="btn-ghost" id="reset-sim-today" title="Use real clock">Auto</button>
+        </div>
+      </div>
+
+      <div class="whiteboard-card">
+        <div class="wb-header">
+          <span>Daily Whiteboard</span>
+          <span class="wb-hint">08:15 – 08:45</span>
+        </div>
+        <textarea id="whiteboard-input" placeholder="Write today's 3 non-negotiable targets..."></textarea>
+      </div>
+    </aside>
+
+    <!-- CENTER: 24-Hour Whole Timeline -->
+    <main class="timeline-pane">
+      <header class="day-header">
+        <div>
+          <div class="day-meta">
+            <span class="badge" id="day-type-badge">CLASS DAY</span>
+            <span class="phase-tag" id="day-phase-tag">Phase 1 · Foundation Reset</span>
+            <span class="event-tag hidden" id="day-event-tag"></span>
+          </div>
+          <h2 id="selected-date-title">Monday, Jan 4, 2027</h2>
+        </div>
+        <div class="day-actions">
+          <button class="btn-ghost" id="prev-day-btn">&larr; Prev</button>
+          <button class="btn-ghost" id="next-day-btn">Next &rarr;</button>
+        </div>
+      </header>
+
+      <div class="timeline-scroll" id="timeline-scroll">
+        <div class="timeline-24h" id="timeline-24h">
+          <!-- 24 hour grid lines + time blocks rendered by JS -->
+        </div>
+      </div>
+    </main>
+
+    <!-- RIGHT INSPECTOR: Block Details & Checklists -->
+    <aside class="inspector-pane" id="inspector-pane">
+      <div class="inspector-empty" id="inspector-empty">
+        <p class="mono">24H TIMETABLE INSPECTOR</p>
+        <h3>Click any block on the 24-hour timeline</h3>
+        <p>View exact DSA problems, Sem 4 syllabus topics, Backend/DBMS tasks, and check off sub-tasks as you finish them.</p>
+      </div>
+
+      <div class="inspector-content hidden" id="inspector-content">
+        <div class="insp-top">
+          <span class="insp-time mono" id="insp-time">18:00 – 20:30</span>
+          <span class="insp-category" id="insp-category">DSA / ADA</span>
+        </div>
+        <h3 id="insp-title">Deep Work Block</h3>
+        <p class="insp-summary" id="insp-summary"></p>
+
+        <div class="insp-section">
+          <h4>Actionable Checklist</h4>
+          <ul class="task-list" id="insp-task-list"></ul>
+        </div>
+
+        <div class="insp-section">
+          <h4>Block Notes</h4>
+          <textarea id="block-notes-input" placeholder="Jot down edge cases, formulas, or bugs from this session..."></textarea>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
