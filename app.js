@@ -12,15 +12,17 @@
 
   // State
   const state = {
-    selectedDate: START_DATE,
+    selectedDate: localStorage.getItem("grinder_selected_date") || START_DATE,
     currentMonthIdx: 0,
     selectedBlockId: null,
+    activeTab: localStorage.getItem("grinder_active_tab") || "inspector",
     simToday: localStorage.getItem("grinder_sim_today") || "",
     manualCuts: JSON.parse(localStorage.getItem("grinder_manual_cuts") || "{}"),
     checkedTasks: JSON.parse(localStorage.getItem("grinder_checked_tasks") || "{}"),
     notes: JSON.parse(localStorage.getItem("grinder_notes") || "{}"),
     whiteboards: JSON.parse(localStorage.getItem("grinder_whiteboards") || "{}"),
-    customSchedules: JSON.parse(localStorage.getItem("grinder_custom_schedules") || "{}")
+    customSchedules: JSON.parse(localStorage.getItem("grinder_custom_schedules") || "{}"),
+    aiChat: JSON.parse(localStorage.getItem("grinder_ai_chat") || "[]")
   };
 
   // DOM Elements
@@ -330,6 +332,8 @@
   }
 
   function switchRightTab(tab) {
+    state.activeTab = tab;
+    localStorage.setItem("grinder_active_tab", tab);
     if (tab === "ai") {
       tabAi.classList.add("active");
       tabInspector.classList.remove("active");
@@ -378,12 +382,21 @@
     );
   }
 
-  function appendAiMsg(text, who) {
+  function appendAiMsg(text, who, skipSave = false) {
     const div = document.createElement("div");
     div.className = `ai-msg ${who}`;
     div.textContent = text;
     aiChatLog.appendChild(div);
     aiChatLog.scrollTop = aiChatLog.scrollHeight;
+    if (!skipSave) {
+      state.aiChat.push({ text, who });
+      if (state.aiChat.length > 50) state.aiChat.shift();
+      localStorage.setItem("grinder_ai_chat", JSON.stringify(state.aiChat));
+    }
+  }
+
+  function renderAiHistory() {
+    state.aiChat.forEach((m) => appendAiMsg(m.text, m.who, true));
   }
 
   function runAIScheduler(prompt) {
@@ -530,11 +543,12 @@
 
   function selectDate(dateStr) {
     state.selectedDate = dateStr;
+    localStorage.setItem("grinder_selected_date", dateStr);
     const mIdx = new Date(dateStr + "T00:00:00").getMonth();
     if (mIdx >= 0 && mIdx <= 3) state.currentMonthIdx = mIdx;
 
     const sched = getEffectiveSchedule(dateStr);
-    const defaultBlock = sched.blocks.find((b) => b.cat === "dsa") || sched.blocks[0];
+    const defaultBlock = sched.blocks.find((b) => b.cat === "sem4" || b.cat === "dsa") || sched.blocks[0];
     state.selectedBlockId = defaultBlock ? defaultBlock.id : null;
 
     renderCalendar();
@@ -633,7 +647,11 @@
   });
 
   // Init
-  const today = getEffectiveToday();
-  const initialDate = today >= START_DATE && today <= END_DATE ? today : START_DATE;
+  renderAiHistory();
+  switchRightTab(state.activeTab);
+  const initialDate =
+    state.selectedDate >= START_DATE && state.selectedDate <= END_DATE
+      ? state.selectedDate
+      : START_DATE;
   selectDate(initialDate);
 })();

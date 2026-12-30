@@ -571,42 +571,44 @@ window.getDaySchedule = function (dateStr) {
       { id: "night", start: 23.25, end: 24.0, title: "Night Block: Out-of-Box / Next Week", sub: cur.night[cur.night.length - 1], cat: "backend", tasks: cur.night }
     );
   } else if (isFriday) {
+    const prevSemTasks = [...cur.dsa, ...cur.night];
     blocks.push(
-      { id: "night-cont", start: 0, end: 1.5, title: "Night Block (cont. till 01:30)", sub: cur.night[cur.night.length - 1], cat: "backend", tasks: cur.night },
+      { id: "night-cont", start: 0, end: 1.5, title: "Prev Sems (cont. till 01:30): DSA / Backend / DBMS", sub: prevSemTasks[0], cat: "dsa", tasks: prevSemTasks },
       { id: "sleep-am", start: 1.5, end: 5.75, title: "Sleep", sub: "01:30 – 05:45", cat: "sleep", tasks: ["Rest before contest"] },
       { id: "gym", start: 5.75, end: 7.5, title: "Wake Up + Gym", sub: "05:45 – 07:30", cat: "fitness", tasks: ["Wake up 05:45", "Gym 06:15 – 07:30"] },
       { id: "bfast", start: 7.5, end: 8.25, title: "Shower & Breakfast", sub: "07:30 – 08:15", cat: "fitness", tasks: ["Back in room by 08:15"] },
-      { id: "wb", start: 8.25, end: 8.75, title: "Whiteboard + Contest Warmup", sub: "08:15 – 08:45 (30m)", cat: "dsa", tasks: ["Write 3 targets on whiteboard", "Warmup complexity/syntax"] },
-      { id: "contest", start: 9.0, end: 13.0, title: "Weekly Contest", sub: "09:00 – 13:00 (10-30% Grade)", cat: "class", tasks: cur.dsa },
+      { id: "wb", start: 8.25, end: 8.75, title: "Whiteboard + Sem 4 Warmup", sub: "08:15 – 08:45 (30m)", cat: "sem4", tasks: ["Write 3 targets on whiteboard", "Warmup Sem 4 contest topics"] },
+      { id: "contest", start: 9.0, end: 13.0, title: "Weekly Contest (Sem 4)", sub: "09:00 – 13:00 (10-30% Grade)", cat: "class", tasks: cur.sem4 },
       { id: "lunch", start: 13.0, end: 13.5, title: "Lunch", sub: "13:00 – 13:30", cat: "life", tasks: ["Eat & rest eyes"] },
-      { id: "upsolve", start: 13.5, end: 14.5, title: "Contest Upsolving", sub: "Solve missed contest problems immediately", cat: "dsa", tasks: ["Upsolve every unsolved contest problem"] },
-      { id: "aft-be", start: 14.5, end: 17.25, title: "Deep Work A: Backend / DBMS", sub: cur.night[0], cat: "backend", tasks: cur.night },
+      { id: "upsolve", start: 13.5, end: 14.5, title: "Sem 4 Contest Upsolving", sub: "Review missed contest problems immediately", cat: "sem4", tasks: ["Upsolve every unsolved contest problem"] },
+      { id: "aft-sem4", start: 14.5, end: 17.25, title: "Sem 4 Heavy Block: Core & Labs", sub: cur.sem4[0], cat: "sem4", tasks: cur.sem4 },
       { id: "snacks", start: 17.25, end: 17.75, title: "Snacks", sub: "17:15 – 17:45", cat: "fitness", tasks: ["Snacks & stretch"] },
-      { id: "eve-fe", start: 17.75, end: 20.5, title: "Deep Work B: Frontend / AI-ML / Projects", sub: cur.night[1] || cur.sem4[0], cat: "backend", tasks: cur.night },
+      { id: "eve-sem4", start: 17.75, end: 20.5, title: "Sem 4 Capstones & Assignments", sub: cur.sem4[cur.sem4.length - 1], cat: "sem4", tasks: cur.sem4 },
       { id: "dinner", start: 20.5, end: 20.83, title: "Dinner", sub: "20:30 – 20:50 (20m)", cat: "life", tasks: ["20-minute dinner"] },
-      { id: "sem4-fri", start: 20.83, end: 22.0, title: "Sem 4 Weekly Wrap-Up", sub: cur.sem4[0], cat: "sem4", tasks: cur.sem4 },
+      { id: "sem4-fri", start: 20.83, end: 22.0, title: "Sem 4 Weekly Wrap-Up & Quiz Prep", sub: cur.sem4[0], cat: "sem4", tasks: cur.sem4 },
       { id: "gf", start: 22.0, end: 23.0, title: "GF Time", sub: "22:00 – 23:00", cat: "life", tasks: ["100% present"] },
-      { id: "prep", start: 23.0, end: 23.25, title: "Room Reset", sub: "23:00 – 23:15", cat: "sleep", tasks: ["Water, desk reset"] },
-      { id: "night", start: 23.25, end: 24.0, title: "Night Block: Out-of-Box Engineering", sub: cur.night[cur.night.length - 1], cat: "backend", tasks: cur.night }
+      { id: "prep", start: 23.0, end: 23.25, title: "Room Reset", sub: "23:00 – 23:15", cat: "sleep", tasks: ["Water, switch mindset to Prev Sems"] },
+      { id: "night", start: 23.25, end: 24.0, title: "Prev Sems (11:15–01:30): DSA / Backend / Out-of-Box", sub: prevSemTasks[0], cat: "dsa", tasks: prevSemTasks }
     );
   } else {
-    // Mon-Thu Class Day (or Mid-Term Exam Day)
+    // Mon-Thu Class Day: Before 11 PM = Sem 4, After 11 PM (23:15-01:30) = Previous Sems (Sem 1-3)
+    const prevSemTasks = [...cur.dsa, ...cur.night];
     blocks.push(
-      { id: "night-cont", start: 0, end: 1.5, title: "Deep Work 2 (cont. till 01:30)", sub: cur.night[0], cat: "backend", tasks: cur.night },
+      { id: "night-cont", start: 0, end: 1.5, title: "Prev Sems (cont. till 01:30): DSA / Backend / DBMS", sub: prevSemTasks[0], cat: "dsa", tasks: prevSemTasks },
       { id: "sleep-am", start: 1.5, end: 5.75, title: "Sleep", sub: "01:30 – 05:45", cat: "sleep", tasks: ["Sleep"] },
       { id: "gym", start: 5.75, end: 7.5, title: "Wake Up + Gym", sub: "05:45 – 07:30", cat: "fitness", tasks: ["Wake up 05:45", "Gym 06:15 – 07:30"] },
       { id: "bfast", start: 7.5, end: 8.25, title: "Shower & Breakfast", sub: "07:30 – 08:15", cat: "fitness", tasks: ["Back in room by 08:15"] },
-      { id: "wb", start: 8.25, end: 8.75, title: "Whiteboard + 30m Sprint", sub: "08:15 – 08:45", cat: "dsa", tasks: ["Write today's 3 non-negotiables on whiteboard", "30m review of yesterday's notes"] },
-      { id: "class-am", start: 9.0, end: 12.75, title: isExamWeek ? "Mid-Term Exam / Classes" : "Regular Classes (Morning)", sub: "Finish class assignments inside lab hours", cat: "class", tasks: ["Sit in front row", "Finish Sem 4 worksheets in class"] },
+      { id: "wb", start: 8.25, end: 8.75, title: "Whiteboard + 30m Sprint", sub: "08:15 – 08:45", cat: "sem4", tasks: ["Write today's 3 non-negotiables on whiteboard", "30m review of yesterday's notes"] },
+      { id: "class-am", start: 9.0, end: 12.75, title: isExamWeek ? "Mid-Term Exam / Classes" : "Regular Classes (Morning)", sub: "Sem 4 lectures", cat: "class", tasks: ["Sit in front row", "Finish Sem 4 worksheets in class"] },
       { id: "lunch", start: 12.75, end: 13.25, title: "Lunch", sub: "12:45 – 13:15", cat: "life", tasks: ["Lunch break"] },
       { id: "class-pm", start: 13.25, end: 17.0, title: isExamWeek ? "Exam Prep / Classes" : "Regular Classes (Afternoon)", sub: "13:15 – 17:00", cat: "class", tasks: ["Clear doubts with faculty before leaving"] },
       { id: "snacks", start: 17.25, end: 17.75, title: "Snacks & Reset", sub: "17:15 – 17:45", cat: "fitness", tasks: ["Eat, stretch, decompress"] },
-      { id: "dsa-eve", start: 18.0, end: 20.5, title: "Deep Work 1A: DSA / ADA", sub: cur.dsa[0], cat: "dsa", tasks: cur.dsa },
+      { id: "sem4-eve-1", start: 18.0, end: 20.5, title: "Sem 4 Core (Before 11 PM)", sub: cur.sem4[0], cat: "sem4", tasks: cur.sem4 },
       { id: "dinner", start: 20.5, end: 20.83, title: "Dinner", sub: "20:30 – 20:50 (20m)", cat: "life", tasks: ["20-minute dinner"] },
-      { id: "sem4-eve", start: 20.83, end: 22.0, title: "Deep Work 1B: Sem 4 Core", sub: cur.sem4[0], cat: "sem4", tasks: cur.sem4 },
+      { id: "sem4-eve-2", start: 20.83, end: 22.0, title: "Sem 4 Labs / Assignments (Before 11 PM)", sub: cur.sem4[cur.sem4.length - 1], cat: "sem4", tasks: cur.sem4 },
       { id: "gf", start: 22.0, end: 23.0, title: "GF Time", sub: "22:00 – 23:00", cat: "life", tasks: ["100% present, no laptop"] },
-      { id: "prep", start: 23.0, end: 23.25, title: "Room Reset", sub: "23:00 – 23:15", cat: "sleep", tasks: ["Water, desk reset"] },
-      { id: "night", start: 23.25, end: 24.0, title: "Deep Work 2: Backend / DBMS / Out-of-Box", sub: cur.night[0], cat: "backend", tasks: cur.night }
+      { id: "prep", start: 23.0, end: 23.25, title: "Room Reset", sub: "23:00 – 23:15", cat: "sleep", tasks: ["Water, switch mindset to Prev Sems"] },
+      { id: "night", start: 23.25, end: 24.0, title: "Prev Sems (11:15–01:30): DSA / Backend / DBMS", sub: prevSemTasks[0], cat: "dsa", tasks: prevSemTasks }
     );
   }
 
