@@ -104,31 +104,67 @@
       </div>
     </main>
 
-    <!-- RIGHT INSPECTOR: Block Details & Checklists -->
+    <!-- RIGHT INSPECTOR + INBUILT AI SCHEDULER -->
     <aside class="inspector-pane" id="inspector-pane">
-      <div class="inspector-empty" id="inspector-empty">
-        <p class="mono">24H TIMETABLE INSPECTOR</p>
-        <h3>Click any block on the 24-hour timeline</h3>
-        <p>View exact DSA problems, Sem 4 syllabus topics, Backend/DBMS tasks, and check off sub-tasks as you finish them.</p>
+      <div class="right-tabs">
+        <button class="rtab active" id="tab-inspector">Inspector</button>
+        <button class="rtab" id="tab-ai">AI Scheduler</button>
       </div>
 
-      <div class="inspector-content hidden" id="inspector-content">
-        <div class="insp-top">
-          <span class="insp-time mono" id="insp-time">18:00 – 20:30</span>
-          <span class="insp-category" id="insp-category">DSA / ADA</span>
-        </div>
-        <h3 id="insp-title">Deep Work Block</h3>
-        <p class="insp-summary" id="insp-summary"></p>
-
-        <div class="insp-section">
-          <h4>Actionable Checklist</h4>
-          <ul class="task-list" id="insp-task-list"></ul>
+      <div id="panel-inspector">
+        <div class="inspector-empty" id="inspector-empty">
+          <p class="mono">24H TIMETABLE INSPECTOR</p>
+          <h3>Click any block on the 24-hour timeline</h3>
+          <p>View exact DSA problems, Sem 4 syllabus topics, Backend/DBMS tasks, and check off sub-tasks as you finish them.</p>
         </div>
 
-        <div class="insp-section">
-          <h4>Block Notes</h4>
-          <textarea id="block-notes-input" placeholder="Jot down edge cases, formulas, or bugs from this session..."></textarea>
+        <div class="inspector-content hidden" id="inspector-content">
+          <div class="insp-top">
+            <span class="insp-time mono" id="insp-time">18:00 – 20:30</span>
+            <span class="insp-category" id="insp-category">DSA / ADA</span>
+          </div>
+          <h3 id="insp-title">Deep Work Block</h3>
+          <p class="insp-summary" id="insp-summary"></p>
+
+          <div class="insp-section">
+            <h4>Actionable Checklist</h4>
+            <ul class="task-list" id="insp-task-list"></ul>
+          </div>
+
+          <div class="insp-section">
+            <h4>Block Notes</h4>
+            <textarea id="block-notes-input" placeholder="Jot down edge cases, formulas, or bugs from this session..."></textarea>
+          </div>
         </div>
+      </div>
+
+      <div id="panel-ai" class="ai-panel hidden">
+        <div class="ai-header">
+          <div>
+            <h4>Inbuilt AI Scheduler</h4>
+            <p class="ai-sub">Adapts today's 24h timetable on command</p>
+          </div>
+          <button class="btn-ghost" id="ai-reset-day" title="Reset custom edits for this day">Reset Day</button>
+        </div>
+
+        <div class="ai-chips">
+          <button class="ai-chip" data-prompt="No classes today, convert to full grind">No Classes Today</button>
+          <button class="ai-chip" data-prompt="Exam cram mode today">Exam Cram Mode</button>
+          <button class="ai-chip" data-prompt="Swap DSA and Sem 4">Swap DSA &harr; Sem 4</button>
+          <button class="ai-chip" data-prompt="Add Kubernetes Practice from 16:00 to 17:00">Add 1h K8s (16:00)</button>
+          <button class="ai-chip" data-prompt="I skipped gym today, extend sleep till 07:30">Sleep Till 07:30</button>
+        </div>
+
+        <div class="ai-chat-log" id="ai-chat-log">
+          <div class="ai-msg bot">
+            Tell me how your day changed (e.g. <code>"Move DSA to 19:00"</code>, <code>"Add Redis Lab 15:00-16:30"</code>, <code>"Remove GF Time"</code>, or <code>"No classes today"</code>) and I'll rebuild today's 24h schedule.
+          </div>
+        </div>
+
+        <form class="ai-input-row" id="ai-form">
+          <input type="text" id="ai-prompt-input" placeholder="e.g. Move DSA to 19:00 or Add 1h Docker..." autocomplete="off" />
+          <button type="submit" class="btn-primary">Apply</button>
+        </form>
       </div>
     </aside>
   </div>
